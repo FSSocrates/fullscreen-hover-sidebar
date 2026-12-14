@@ -1,4 +1,4 @@
-/* Default: Left-edge hover trigger in DOM fullscreen with solid background */
+/* Default: Left-edge hover trigger in DOM fullscreen */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
   visibility: visible !important;
   display: flex !important;
@@ -13,15 +13,43 @@
   background-image: none !important;
   z-index: 2147483647 !important;
   pointer-events: auto !important;
-  transform: translateX(calc(-100% + var(--fhs-trigger-width, 6px))) !important;
+  /* Hide 100% off-screen so zero pixels of the solid sidebar show when idle */
+  transform: translateX(-100%) !important;
   opacity: 1 !important;
   transition: transform 0.18s ease !important;
+  overflow: visible !important;
+}
+
+/* Invisible hover trigger strip extending into the screen edge */
+:root[inDOMFullscreen="true"] #navigator-toolbox::before {
+  content: "" !important;
+  position: absolute !important;
+  top: 0 !important;
+  bottom: 0 !important;
+  left: 100% !important;
+  width: var(--fhs-trigger-width, 6px) !important;
+  background: transparent !important;
+  pointer-events: auto !important;
 }
 
 :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
 :root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
   transform: translateX(0) !important;
-  opacity: 1 !important;
+}
+
+/* Shrink the trigger strip once open so it doesn't block clicks next to the sidebar */
+:root[inDOMFullscreen="true"] #navigator-toolbox:hover::before,
+:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within::before {
+  width: 0 !important;
+}
+
+/* Ensure inner containers stay opaque over the fullscreen video */
+:root[inDOMFullscreen="true"] #navigator-toolbox > * {
+  background-color: inherit !important;
+}
+
+:root[inDOMFullscreen="true"] #tabbrowser-tabs {
+  background: var(--zen-main-browser-background, var(--lwt-accent-color, #18181b)) !important;
 }
 
 /* Optional: Right-edge hover trigger when toggled in Sine Mod settings */
@@ -29,7 +57,12 @@
   :root[inDOMFullscreen="true"] #navigator-toolbox {
     left: auto !important;
     right: 0 !important;
-    transform: translateX(calc(100% - var(--fhs-trigger-width, 6px))) !important;
+    transform: translateX(100%) !important;
+  }
+
+  :root[inDOMFullscreen="true"] #navigator-toolbox::before {
+    left: auto !important;
+    right: 100% !important;
   }
 
   :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
