@@ -1,41 +1,39 @@
-/* Fullscreen Hover Sidebar — force Zen's compact-mode sidebar behaviour during DOM fullscreen */
+/* Fullscreen Hover Sidebar — mimic Zen compact mode during DOM fullscreen */
 
-/* Take the toolbox out of layout so the video goes true fullscreen,
-   park it off-screen, leave only Zen's normal edge sliver to hover. */
+/* Out of layout, pinned to the edge, collapsed to a 6px hover strip.
+   No transform, no pointer-events: none — the strip itself must stay hoverable. */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
   position: fixed !important;
   top: 0 !important;
   bottom: 0 !important;
   inset-inline-start: 0 !important;
   inset-inline-end: auto !important;
-  width: auto !important;
-  min-width: 0 !important;
+  width: 6px !important;
+  min-width: 6px !important;
+  max-width: 6px !important;
   margin: 0 !important;
-  transform: translateX(-100%) !important;
+  padding: 0 !important;
+  overflow: hidden !important;
   opacity: 0 !important;
   visibility: visible !important;
   z-index: 2147483647 !important;
-  pointer-events: none !important;
-  transition: transform 180ms ease, opacity 180ms ease !important;
-}
-
-/* Hover target: Zen already reserves an edge strip in compact mode.
-   Keep a 6px sliver hoverable, the rest of the parked toolbox not. */
-:root[inDOMFullscreen="true"] #navigator-toolbox::before {
-  content: "" !important;
-  position: fixed !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  inset-inline-start: 0 !important;
-  width: 6px !important;
   pointer-events: auto !important;
+  transition: width 180ms ease, opacity 180ms ease !important;
 }
 
-/* Reveal exactly like compact mode: on hover / focus / Zen's hover flag. */
+/* Keep the inner sidebar at full width so it doesn't squash
+   while the outer toolbox is collapsed — it's just clipped. */
+:root[inDOMFullscreen="true"] #navigator-toolbox > * {
+  min-width: var(--zen-sidebar-width, 64px) !important;
+}
+
+/* Reveal on hover / focus / Zen's own hover flag. */
 :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
 :root[inDOMFullscreen="true"] #navigator-toolbox:focus-within,
 :root[inDOMFullscreen="true"] #navigator-toolbox[zen-has-hover="true"] {
-  transform: translateX(0) !important;
+  width: var(--zen-sidebar-width, 64px) !important;
+  min-width: var(--zen-sidebar-width, 64px) !important;
+  max-width: none !important;
   opacity: 1 !important;
-  pointer-events: auto !important;
+  overflow: visible !important;
 }
