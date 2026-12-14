@@ -1,0 +1,12 @@
+[
+  {
+    "type": "checkbox",
+    "preference": "zen.mods.fullscreen-hover-sidebar.right-side",
+    "label": "Dock hover trigger on the right edge instead of the left"
+  },
+  {
+    "type": "checkbox",
+    "preference": "zen.mods.fullscreen-hover-sidebar.wide-trigger",
+    "label": "Use a wider (14px) edge hover trigger zone"
+  }
+]
