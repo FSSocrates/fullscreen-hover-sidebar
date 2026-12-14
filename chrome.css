@@ -1,0 +1,49 @@
+/* Default: Left-edge hover trigger in DOM fullscreen */
+:root[inDOMFullscreen="true"] #navigator-toolbox {
+  visibility: visible !important;
+  display: flex !important;
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  bottom: 0 !important;
+  height: 100vh !important;
+  width: var(--zen-sidebar-width, 220px) !important;
+  min-width: var(--zen-sidebar-width, 220px) !important;
+  z-index: 2147483647 !important;
+  pointer-events: auto !important;
+  transform: translateX(calc(-100% + var(--fhs-trigger-width, 6px))) !important;
+  opacity: 0.01 !important;
+  transition: transform 0.18s ease, opacity 0.12s ease !important;
+}
+
+:root[inDOMFullscreen="true"] #navigator-toolbox:hover,
+:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
+  transform: translateX(0) !important;
+  opacity: 1 !important;
+}
+
+/* Optional: Right-edge hover trigger when toggled in Sine Mod settings */
+@media (-moz-pref("zen.mods.fullscreen-hover-sidebar.right-side")) {
+  :root[inDOMFullscreen="true"] #navigator-toolbox {
+    left: auto !important;
+    right: 0 !important;
+    transform: translateX(calc(100% - var(--fhs-trigger-width, 6px))) !important;
+  }
+
+  :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
+  :root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
+    transform: translateX(0) !important;
+  }
+}
+
+/* Optional: Wider 14px edge trigger zone */
+@media (-moz-pref("zen.mods.fullscreen-hover-sidebar.wide-trigger")) {
+  :root[inDOMFullscreen="true"] #navigator-toolbox {
+    --fhs-trigger-width: 14px;
+  }
+}
+
+/* Hide resize splitter during DOM fullscreen */
+:root[inDOMFullscreen="true"] #zen-sidebar-splitter {
+  display: none !important;
+}
