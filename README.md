@@ -1,2 +1,2 @@
-# fullscreen-hover-sidebar
+# Fullscreen Hover Sidebar
 Reveals Zen's sidebar when hovering over the screen edge during DOM fullscreen (such as fullscreen YouTube videos).
