@@ -1,12 +1,13 @@
-/* Undo Firefox/Zen's DOM-fullscreen hide rule without altering Zen's native floating sidebar */
+/* Keep the sidebar toolbox layer above the DOM fullscreen video without forcing it open */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
-  visibility: visible !important;
-  display: flex !important;
-  pointer-events: auto !important;
   z-index: 2147483647 !important;
 }
 
-/* Keep Zen's native compact-mode hover sensor active in DOM fullscreen */
-:root[inDOMFullscreen="true"] #zen-sidebar-web-panel-splitter {
+/* Show your native floating sidebar only when Zen's hover/focus trigger is active */
+:root[inDOMFullscreen="true"] #navigator-toolbox[zen-has-hover="true"],
+:root[inDOMFullscreen="true"] #navigator-toolbox:hover,
+:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
+  visibility: visible !important;
+  display: flex !important;
   pointer-events: auto !important;
 }
