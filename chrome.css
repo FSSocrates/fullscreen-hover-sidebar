@@ -1,4 +1,4 @@
-/* Default: Left-edge hover trigger in DOM fullscreen */
+/* Default: Left-edge hover trigger in DOM fullscreen with solid background */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
   visibility: visible !important;
   display: flex !important;
@@ -9,11 +9,13 @@
   height: 100vh !important;
   width: var(--zen-sidebar-width, 220px) !important;
   min-width: var(--zen-sidebar-width, 220px) !important;
+  background-color: var(--zen-main-browser-background, var(--lwt-accent-color, #18181b)) !important;
+  background-image: none !important;
   z-index: 2147483647 !important;
   pointer-events: auto !important;
   transform: translateX(calc(-100% + var(--fhs-trigger-width, 6px))) !important;
-  opacity: 0.01 !important;
-  transition: transform 0.18s ease, opacity 0.12s ease !important;
+  opacity: 1 !important;
+  transition: transform 0.18s ease !important;
 }
 
 :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
