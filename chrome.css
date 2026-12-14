@@ -1,77 +1,81 @@
-/* Default: Left-edge hover trigger in DOM fullscreen */
+/* Keep Zen's sidebar toolbox active during DOM fullscreen without altering its native floating look */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
   visibility: visible !important;
   display: flex !important;
+  pointer-events: auto !important;
+  z-index: 2147483647 !important;
+}
+
+/* When Zen is in Compact Mode, let Zen's native floating sidebar slide in immediately on hover */
+:root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox {
+  transition: transform 0.08s ease-out, opacity 0.08s ease-out !important;
+}
+
+/* Ensure the native edge-hover sensor strip stays active in DOM fullscreen */
+:root[inDOMFullscreen="true"] #zen-sidebar-web-panel-splitter,
+:root[inDOMFullscreen="true"] #navigator-toolbox::before {
+  pointer-events: auto !important;
+}
+
+/* Fallback if Compact Mode is NOT enabled when entering DOM fullscreen:
+   float the sidebar cleanly with rounded card styling on edge hover */
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox {
   position: fixed !important;
-  top: 0 !important;
-  left: 0 !important;
-  bottom: 0 !important;
-  height: 100vh !important;
+  top: 8px !important;
+  bottom: 8px !important;
+  left: 8px !important;
+  height: calc(100vh - 16px) !important;
   width: var(--zen-sidebar-width, 220px) !important;
   min-width: var(--zen-sidebar-width, 220px) !important;
+  border-radius: var(--zen-border-radius, 10px) !important;
   background-color: var(--zen-main-browser-background, var(--lwt-accent-color, #18181b)) !important;
-  background-image: none !important;
-  z-index: 2147483647 !important;
-  pointer-events: auto !important;
-  /* Hide 100% off-screen so zero pixels of the solid sidebar show when idle */
-  transform: translateX(-100%) !important;
-  opacity: 1 !important;
-  transition: transform 0.18s ease !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+  transform: translateX(calc(-100% - 12px)) !important;
+  transition: transform 0.08s ease-out !important;
   overflow: visible !important;
 }
 
-/* Invisible hover trigger strip extending into the screen edge */
-:root[inDOMFullscreen="true"] #navigator-toolbox::before {
+/* Invisible 8px edge trigger for non-Compact Mode fallback */
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox::before {
   content: "" !important;
   position: absolute !important;
-  top: 0 !important;
-  bottom: 0 !important;
-  left: 100% !important;
-  width: var(--fhs-trigger-width, 6px) !important;
+  top: -8px !important;
+  bottom: -8px !important;
+  left: calc(100% + 4px) !important;
+  width: var(--fhs-trigger-width, 8px) !important;
   background: transparent !important;
-  pointer-events: auto !important;
 }
 
-:root[inDOMFullscreen="true"] #navigator-toolbox:hover,
-:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:hover,
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:focus-within {
   transform: translateX(0) !important;
 }
 
-/* Shrink the trigger strip once open so it doesn't block clicks next to the sidebar */
-:root[inDOMFullscreen="true"] #navigator-toolbox:hover::before,
-:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within::before {
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:hover::before,
+:root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:focus-within::before {
   width: 0 !important;
 }
 
-/* Ensure inner containers stay opaque over the fullscreen video */
-:root[inDOMFullscreen="true"] #navigator-toolbox > * {
-  background-color: inherit !important;
-}
-
-:root[inDOMFullscreen="true"] #tabbrowser-tabs {
-  background: var(--zen-main-browser-background, var(--lwt-accent-color, #18181b)) !important;
-}
-
-/* Optional: Right-edge hover trigger when toggled in Sine Mod settings */
+/* Right-edge docking option for non-Compact Mode fallback */
 @media (-moz-pref("zen.mods.fullscreen-hover-sidebar.right-side")) {
-  :root[inDOMFullscreen="true"] #navigator-toolbox {
+  :root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox {
     left: auto !important;
-    right: 0 !important;
-    transform: translateX(100%) !important;
+    right: 8px !important;
+    transform: translateX(calc(100% + 12px)) !important;
   }
 
-  :root[inDOMFullscreen="true"] #navigator-toolbox::before {
+  :root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox::before {
     left: auto !important;
-    right: 100% !important;
+    right: calc(100% + 4px) !important;
   }
 
-  :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
-  :root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
+  :root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:hover,
+  :root[inDOMFullscreen="true"]:not([zen-compact-mode="true"]) #navigator-toolbox:focus-within {
     transform: translateX(0) !important;
   }
 }
 
-/* Optional: Wider 14px edge trigger zone */
+/* Wider 14px trigger option */
 @media (-moz-pref("zen.mods.fullscreen-hover-sidebar.wide-trigger")) {
   :root[inDOMFullscreen="true"] #navigator-toolbox {
     --fhs-trigger-width: 14px;
