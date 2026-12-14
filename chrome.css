@@ -1,13 +1,21 @@
-/* Keep #navigator-toolbox above the DOM fullscreen video layer */
+/* During DOM fullscreen, keep #navigator-toolbox above the video layer but invisible until hovered */
 :root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox {
+  visibility: visible !important;
+  display: flex !important;
   z-index: 2147483647 !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
 }
 
-/* Only force visibility/flex when actually hovered or focused inside during DOM fullscreen */
+/* Re-enable hover detection on the sidebar hover sensor / edge */
+:root[inDOMFullscreen="true"][zen-compact-mode="true"] #zen-sidebar-web-panel-splitter {
+  pointer-events: auto !important;
+}
+
+/* Reveal cleanly when hovered, focused, or flagged by Zen's hover state */
 :root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox:hover,
 :root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox:focus-within,
 :root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox[zen-has-hover="true"] {
-  visibility: visible !important;
-  display: flex !important;
+  opacity: 1 !important;
   pointer-events: auto !important;
 }
