@@ -1,13 +1,12 @@
-/* Keep the sidebar toolbox layer above the DOM fullscreen video without forcing it open */
-:root[inDOMFullscreen="true"] #navigator-toolbox {
+/* Keep Zen's native Compact Mode floating sidebar active and on top during DOM fullscreen */
+:root[inDOMFullscreen="true"][zen-compact-mode="true"] #navigator-toolbox {
+  visibility: visible !important;
+  display: flex !important;
+  pointer-events: auto !important;
   z-index: 2147483647 !important;
 }
 
-/* Show your native floating sidebar only when Zen's hover/focus trigger is active */
-:root[inDOMFullscreen="true"] #navigator-toolbox[zen-has-hover="true"],
-:root[inDOMFullscreen="true"] #navigator-toolbox:hover,
-:root[inDOMFullscreen="true"] #navigator-toolbox:focus-within {
-  visibility: visible !important;
-  display: flex !important;
+/* Keep the native hover sensor strip active in DOM fullscreen */
+:root[inDOMFullscreen="true"][zen-compact-mode="true"] #zen-sidebar-web-panel-splitter {
   pointer-events: auto !important;
 }
