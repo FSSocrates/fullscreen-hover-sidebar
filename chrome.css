@@ -1,7 +1,15 @@
-/* Fullscreen Hover Sidebar — mimic Zen compact mode during DOM fullscreen */
+/* Fullscreen Hover Sidebar — force compact sidebar in DOM fullscreen, no prefs */
+
+/* Force Zen's compact dimensions in fullscreen, even if you're not in compact mode. */
+:root[inDOMFullscreen="true"] {
+  --zen-sidebar-width: 64px !important;
+  --zen-toolbox-max-width: 64px !important;
+  --zen-toolbox-min-width: 64px !important;
+}
 
 /* Out of layout, pinned to the edge, collapsed to a 6px hover strip.
-   No transform, no pointer-events: none — the strip itself must stay hoverable. */
+   NO opacity animation — that's what caused the transparent-then-opaque flash.
+   Background lives on this same element, so it expands WITH the content. */
 :root[inDOMFullscreen="true"] #navigator-toolbox {
   position: fixed !important;
   top: 0 !important;
@@ -14,26 +22,41 @@
   margin: 0 !important;
   padding: 0 !important;
   overflow: hidden !important;
-  opacity: 0 !important;
   visibility: visible !important;
   z-index: 2147483647 !important;
   pointer-events: auto !important;
-  transition: width 180ms ease, opacity 180ms ease !important;
+  background: var(--zen-colors-secondary, var(--toolbar-bgcolor, #1a1a1a)) !important;
+  border-inline-end: 1px solid var(--zen-colors-border, rgba(255, 255, 255, 0.08)) !important;
+  transition: width 180ms ease !important;
+
+  /* Kill Zen's separate delayed background layer — it was the second flash. */
+  animation: none !important;
 }
 
-/* Keep the inner sidebar at full width so it doesn't squash
-   while the outer toolbox is collapsed — it's just clipped. */
+:root[inDOMFullscreen="true"] #navigator-toolbox::before,
+:root[inDOMFullscreen="true"] #navigator-toolbox::after {
+  display: none !important;
+}
+
+/* Keep inner sidebar at full compact width so it isn't squashed while clipped. */
 :root[inDOMFullscreen="true"] #navigator-toolbox > * {
-  min-width: var(--zen-sidebar-width, 64px) !important;
+  min-width: 64px !important;
 }
 
-/* Reveal on hover / focus / Zen's own hover flag. */
+/* Compact, not fixed: hide the expanded-mode chrome while fullscreen. */
+:root[inDOMFullscreen="true"] #navigator-toolbox .tab-label-container,
+:root[inDOMFullscreen="true"] #navigator-toolbox .tab-label,
+:root[inDOMFullscreen="true"] #navigator-toolbox #zen-workspaces-button .zen-workspace-name,
+:root[inDOMFullscreen="true"] #navigator-toolbox .zen-workspace-name {
+  display: none !important;
+}
+
+/* Reveal: width only, no opacity. Content + background appear together. */
 :root[inDOMFullscreen="true"] #navigator-toolbox:hover,
 :root[inDOMFullscreen="true"] #navigator-toolbox:focus-within,
 :root[inDOMFullscreen="true"] #navigator-toolbox[zen-has-hover="true"] {
-  width: var(--zen-sidebar-width, 64px) !important;
-  min-width: var(--zen-sidebar-width, 64px) !important;
-  max-width: none !important;
-  opacity: 1 !important;
+  width: 64px !important;
+  min-width: 64px !important;
+  max-width: 64px !important;
   overflow: visible !important;
 }
